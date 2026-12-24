@@ -81,3 +81,9 @@ tests/                              # matching, UI wiring, and HTTP integration
 ```
 
 A production iteration would require licensed/authorized live restaurant inventory and prices, verified ingredient information, actual model choice/evaluation, robust personalized intent handling, privacy and accessibility review, and authorized checkout/payment integration. None are implied by the v2 prototype.
+
+## GitHub Pages (static demo)
+
+The static Pages demo is built from the six application assets in `dist/`. To refresh it, run `npm run build`, then copy the application output into `docs/` (retain `docs/.nojekyll`). The original proposal PDF is not copied.
+
+In GitHub, open Settings → Pages → Build and deployment, select **Deploy from a branch**, then **main** and **/docs**, and save. This configuration serves only the prepared static application, not repository source/support files. GitHub Pages may be publicly accessible even for a private repository; check the repository plan and intended audience before enabling. No Pages activation is implied by this commit.

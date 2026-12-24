@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f4e8"><title>GoodieAI — What are you craving?</title>
+<meta name="description" content="Intent-first food discovery with local, explained, budget-aware meal recommendations. GoodieAI concept demo.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+ <a href="#start" class="wordmark"><span class="logo-mark" aria-hidden="true">✳</span><span>goodie<span class="coral">AI</span><small>MEAL DISCOVERY</small></span></a>
+ <div class="head-right"><span class="local-dot">● <span>Local concept demo</span></span><button class="small ghost" id="reset-btn" type="button">Start over</button></div>
+</header>
+<main id="start">
+ <section class="cabinet" aria-labelledby="hero-title">
+  <div class="ribbon"><span>THE FOOD DECISION, SIMPLIFIED</span><span>2.0</span></div>
+  <div class="intro">
+   <div><p class="eyebrow">LESS SCROLL. MORE SOUL.</p><h1 id="hero-title">What feels<br>like <em>you</em> today?</h1><p class="lead">Tell us the mood, the money, the moment. We'll suggest a meal from our fictional menu and show why it fits.</p></div>
+   <svg class="plate-art" viewBox="0 0 240 240" aria-hidden="true">
+    <circle cx="120" cy="120" r="117" fill="#f3ba73" /><circle cx="120" cy="120" r="100" fill="#f7e2bc" stroke="#fbf3e1" stroke-width="8"/>
+    <circle cx="120" cy="120" r="73" fill="#ce6747"/><path d="M61 108c14-24 27-44 53-43s48 25 51 59-14 54-43 57-73-22-75-51z" fill="#fbe4a5"/>
+    <path d="M78 83q18-17 39-6M69 99q29-15 57-5M64 120q36-18 62 0M74 143q30-15 54 3M85 159q25-12 43-4" stroke="#d5a565" stroke-width="2.5" fill="none"/>
+    <path d="M125 65q38-3 55 25-17 10-31-1-15 3-24-24M153 90q41 10 40 38-17 8-28-13-14-7-12-25M136 119q21-22 40-6 24 27-14 47-6-14-20-14z" fill="#486d4b"/>
+    <circle cx="97" cy="107" r="12" fill="#dd7245"/><circle cx="114" cy="145" r="10" fill="#744e56"/><circle cx="147" cy="95" r="10" fill="#f7b84c"/><circle cx="167" cy="135" r="10" fill="#ee956a"/>
+    <path d="M36 190l26-11M179 36l-13 21" stroke="#fff0d3" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <form id="craving-form" class="craving-form">
+   <label for="prompt">Describe your ideal meal</label>
+   <div class="textarea-wrap"><textarea id="prompt" name="prompt" maxlength="600" rows="4" required placeholder="e.g. A light vegan lunch for two, under ₹450. Not spicy."></textarea><span id="char-count" aria-hidden="true">0 / 600</span></div>
+   <button class="primary" type="submit">Find my meal <span aria-hidden="true">↗</span></button>
+   <p id="prompt-status" class="form-status" aria-live="polite"></p>
+  </form>
+  <div class="quick">
+   <p class="section-caption">A FEW WAYS TO START</p>
+   <div class="quick-row" aria-label="Example cravings">
+    <button class="chip" type="button" data-prompt="Comforting vegetarian dinner, mild, under ₹250">☕ Comfort night</button>
+    <button class="chip" type="button" data-prompt="A light vegan lunch for 2 under ₹450, no dairy or peanuts">🌿 Light lunch</button>
+    <button class="chip" type="button" data-prompt="Spicy noodles for 2 under ₹500">🌶 A spicy craving</button>
+    <button class="chip" type="button" data-prompt="Family dinner for four, vegetarian, ₹180 each, not spicy">✳ Family on a budget</button>
+   </div>
+  </div>
+  <section class="understood" id="understood" aria-labelledby="understood-title">
+   <div class="section-top"><div><p class="eyebrow">YOUR INTENT</p><h2 id="understood-title">Here's what I understood</h2></div><span class="stamp">EDITABLE</span></div>
+   <ul id="intent-tags" aria-label="Current interpreted preferences" class="intent-tags"></ul>
+   <ul id="warnings" aria-live="polite" class="warnings"></ul>
+   <details id="refine">
+    <summary>Refine this meal <span>+</span></summary>
+    <form id="refine-form" class="refine-grid">
+     <label>Budget (₹)<input id="budget" type="number" min="1" max="100000" step="1" placeholder="No cap"></label>
+     <label>Budget basis<select id="budgetMode"><option value="total">Total</option><option value="each">Per diner</option></select></label>
+     <label>Diners<input id="people" type="number" min="1" max="8" required value="1"></label>
+     <label>Diet<select id="diet"></select></label>
+     <label>Mood<select id="mood"></select></label>
+     <label>Spice<select id="spice"></select></label>
+     <label>Time<select id="mealTime"></select></label>
+     <label>Occasion<select id="occasion"></select></label>
+     <label class="wide">Cuisine preference<select id="cuisine"></select></label>
+     <label class="wide">Craving keywords<input id="cravings" placeholder="e.g. pizza, pasta" aria-describedby="keyword-help"></label>
+     <label class="wide">Avoid dish keywords<input id="avoidCravings" placeholder="e.g. chicken" aria-describedby="keyword-help"></label>
+     <small id="keyword-help" class="wide fine">Recognized words: biryani, pizza, pasta, noodles, dosa, idli, rice, dal, khichdi, paneer, chicken, salad, wrap, soup, bowl, falafel, oats, paratha, pongal, tofu, sambar, egg.</small>
+     <fieldset class="wide"><legend>Avoid sample ingredient tags (not allergy verified)</legend><div id="exclusion-checks" class="check-row"></div></fieldset>
+     <div class="wide refine-action"><button class="primary secondary" type="submit">Update shortlist <span aria-hidden="true">↗</span></button><p id="refine-status" class="form-status" aria-live="polite"></p></div>
+    </form>
+   </details>
+   <div class="prefs"><p>Personalize next time: locally remember only diet, spice and cuisine. No prompt or order history is stored.</p><div><button id="save-prefs" type="button" class="small ghost">Remember defaults</button><button id="clear-prefs" type="button" class="small text-btn">Clear</button></div><small id="prefs-status" role="status"></small></div>
+  </section>
+ </section>
+ <section class="result-side" aria-labelledby="result-title">
+  <div class="result-heading"><div><p class="eyebrow">THE SHORTLIST</p><h2 id="result-title">A little less choice.<br>Plenty of flavor.</h2></div><div id="result-count" class="result-count" aria-live="polite">0 picks</div></div>
+  <p id="result-caption" class="result-caption">Try a craving to generate your personalized shortlist.</p>
+  <div id="budget-card" class="budget-card" hidden><div><p>BUDGET BUDDY</p><strong id="budget-title"></strong><span id="budget-detail"></span></div><div class="budget-badge">₹</div></div>
+  <div id="results" class="results" aria-live="polite"></div>
+  <div id="empty" class="empty"><span aria-hidden="true">◎</span><h3>Your table is ready.</h3><p>Use the craving box to get a few explained meal options. No endless menu browsing.</p></div>
+  <div class="disclosure"><strong>Concept, not a delivery service.</strong><p>All restaurant names, menus, prices and fees are fictional. Recommendations use a local deterministic matcher, not a trained or generative AI model. Ingredient tags are illustrative; never rely on this demo for allergy safety, nutrition or medical decisions.</p></div>
+ </section>
+</main>
+<footer><span>GoodieAI · Intent-to-meal discovery prototype</span><span>v2.0.0 · no accounts, no payments, no network API</span></footer>
+<dialog id="order-dialog" class="order-dialog" aria-labelledby="order-heading">
+ <form method="dialog"><button class="close" aria-label="Close preview">×</button></form>
+ <p class="eyebrow">YOUR MEAL · SIMULATION</p>
+ <h2 id="order-heading">Order preview</h2>
+ <p id="order-rest" class="order-rest"></p>
+ <ul id="order-items" class="order-items"></ul>
+ <dl id="order-cost"></dl>
+ <p class="notice">No order will be sent. This is a fictional, local order review; there is no payment, account, or merchant connection.</p>
+ <button id="copy-order" type="button" class="primary secondary">Copy meal summary <span aria-hidden="true">↗</span></button>
+ <textarea id="order-text" hidden rows="7" readonly aria-label="Meal summary"></textarea>
+ <p id="copy-status" class="form-status" aria-live="polite"></p>
+</dialog>
+<script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
